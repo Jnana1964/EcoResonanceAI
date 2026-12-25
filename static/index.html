@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EcoResonanceAI</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="static/vendor/leaflet.css">
+<link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+<header>
+  <h1>EcoResonanceAI</h1>
+  <nav role="tablist" aria-label="Views">
+    <button role="tab" id="tab-monitor" aria-controls="monitor" aria-selected="true">Monitor</button>
+    <button role="tab" id="tab-model" aria-controls="model" aria-selected="false">Model results</button>
+  </nav>
+  <p id="stamp" role="status">Loading</p>
+</header>
+<p id="demo" class="notice" hidden>Simulated data. Everything shown here, scores included, comes from generated weather and earthquakes, not the real world.</p>
+<p id="daily" class="quiet topline" hidden>Live forecast, recalculated every night. India looks mostly green in calm weather. <a href="demo/">See a simulated stormy day</a>.</p>
+<p id="message" class="notice" hidden></p>
+
+<main id="monitor" role="tabpanel" aria-labelledby="tab-monitor">
+  <section class="mapbox">
+    <div class="bar">
+      <h2>ERI forecast for <span id="forecast">the next day</span></h2>
+      <label>City <select id="city"></select></label>
+      <button id="refresh">Update data</button>
+    </div>
+    <div id="map"></div>
+    <p class="quiet hint">Click anywhere in India to see that place. Zoom in for more names.</p>
+    <div class="bar foot">
+      <ul class="legend" id="legend"></ul>
+      <p>India average <b id="average"></b></p>
+      <button id="hotspot" class="link"></button>
+    </div>
+  </section>
+  <section id="place" aria-live="polite">
+    <h2 id="where"></h2>
+    <p class="score"><b id="eri"></b><span id="state"></span></p>
+    <p id="reason"></p>
+    <h3>Hazard probability, next 3 days</h3>
+    <div id="hazards"></div>
+    <p id="alert" class="quiet"></p>
+    <h3>ERI over the last week</h3>
+    <div class="chart week"><canvas id="week" role="img" aria-label="Weekly ERI line"></canvas></div>
+  </section>
+  <section class="wide"><h2>What makes up the index</h2><div class="split"><div class="chart tall"><canvas id="radar" role="img" aria-label="Radar of the five stress components"></canvas></div><div class="scroll"><table id="parts"></table></div></div></section>
+  <section class="wide">
+    <div class="bar"><h2>Last 30 days against the seasonal normal</h2><div id="vars" class="chips"></div></div>
+    <div class="chart"><canvas id="trend" role="img" aria-label="Trend against the seasonal normal"></canvas></div>
+  </section>
+</main>
+
+<main id="model" role="tabpanel" aria-labelledby="tab-model" hidden>
+  <section class="wide"><h2>Scores on the test period</h2><p id="split" class="quiet"></p><div class="scroll"><table id="scores"></table></div>
+    <p class="quiet">"Same as today" repeats today's values with no model. A model is only useful where it beats that row.</p></section>
+  <section><h2>Training and validation loss</h2><div class="chart tall"><canvas id="loss" role="img" aria-label="Loss curves"></canvas></div></section>
+  <section><h2>ERI state: actual against predicted</h2><div class="scroll"><table id="cm1" class="cm"></table></div></section>
+  <section class="wide"><h2>Hazard forecast by type</h2><div class="scroll"><table id="hz"></table></div></section>
+  <section><h2>ROC and precision recall</h2><div class="bar"><div id="curvekind" class="chips"></div><label>Hazard <select id="curvehz"></select></label></div><div class="chart tall"><canvas id="curve" role="img" aria-label="ROC or precision recall curve"></canvas></div></section>
+  <section><h2>Hazard: actual against predicted</h2><div class="scroll"><table id="cm2" class="cm"></table></div></section>
+</main>
+<footer>Weather: NASA POWER, with Open Meteo for the newest days. Earthquakes: USGS. A student research project, not an official warning service. Follow IMD and NDMA for safety decisions.</footer>
+<script src="static/vendor/leaflet.js"></script>
+<script src="static/vendor/chart.umd.js"></script>
+<script src="static/app.js"></script>
+</body>
+</html>

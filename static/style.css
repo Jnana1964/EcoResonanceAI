@@ -1,0 +1,45 @@
+:root{color-scheme:dark;--page:#081120;--card:#101c30;--line:#24344e;--ink:#eef3fa;--soft:#a9b7cb;--accent:#338ced;
+--calm:#0aac23;--disturbed:#fbb315;--stressed:#f18a59;--anxious:#dc3c3d}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 system-ui,"Segoe UI",sans-serif}
+header{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line)}
+h1{font-size:20px;margin:0}h2{font-size:16px;margin:0 0 8px}h3{font-size:14px;margin:16px 0 6px;color:var(--soft);font-weight:600}
+nav{display:flex;gap:4px}#stamp{margin:0 0 0 auto;color:var(--soft);font-size:13px}
+button,select{font:inherit;font-size:14px;color:var(--ink);background:#1a2a44;border:1px solid var(--line);border-radius:6px;padding:6px 12px;cursor:pointer}
+button:hover,select:hover{border-color:var(--accent)}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[aria-selected=true],[aria-pressed=true]{background:#1b64be;border-color:#1b64be}
+.link{background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;text-align:left}
+.notice{margin:0;padding:9px 20px;background:#3a2c08;color:#ffe3a3}
+main{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px;padding:16px 20px;max-width:1500px;margin:auto}
+section{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;min-width:0}
+.wide{grid-column:1/-1}
+.bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:10px}.bar h2{margin:0 auto 0 0}.bar p{margin:0}
+.foot{margin:10px 0 0;justify-content:space-between;font-size:14px}
+#map{height:660px;border-radius:6px;background:#0a1a30}
+.hint{margin:8px 0 0}
+.statename,.cityname{white-space:nowrap;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000,0 1px 2px #000}
+.statename span{position:absolute;transform:translate(-50%,-50%);font-size:11px;font-weight:600;opacity:.9}
+.cityname span{position:absolute;left:7px;top:-9px;font-size:12px;font-weight:700}
+.cityname::before{content:"";position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #081120}
+.cityname.left span{left:auto;right:7px}
+#map .leaflet-control-attribution{background:#081120cc;color:var(--soft);font-size:11px}#map .leaflet-control-attribution a{color:var(--ink)}
+.leaflet-container{font:inherit}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;list-style:none;margin:0;padding:0}
+.legend i,.dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}
+.score{display:flex;align-items:center;gap:14px;margin:2px 0 6px}.score b{font-size:52px;line-height:1.1;font-variant-numeric:tabular-nums}
+#state{font-size:18px}
+.quiet{color:var(--soft);font-size:14px}
+.hz{display:grid;grid-template-columns:90px 1fr 56px;gap:10px;align-items:center;margin:5px 0;font-size:14px}
+.hz div{height:8px;background:#1a2a44;border-radius:4px;overflow:hidden}.hz i{display:block;height:100%;background:var(--accent);border-radius:0 4px 4px 0}
+.hz span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.chart{position:relative;height:300px}.chart.tall{height:280px}.chart.week{height:300px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 10px;text-align:right;border-bottom:1px solid var(--line)}th{color:var(--soft);font-weight:600}
+th:first-child,td:first-child{text-align:left}tr.ours td{font-weight:700}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:12px;align-items:center}
+.cm th,.cm td{padding:7px 5px;font-size:13px}.cm td{text-align:center}.cm th{text-align:center}.cm th:first-child,.cm td:first-child{text-align:left}
+footer{padding:4px 20px 24px;color:var(--soft);font-size:13px;max-width:1500px;margin:auto}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr);padding:12px}#map{height:440px}#stamp{margin:0}}
+.topline{margin:12px 20px 0;max-width:1460px}a{color:#8fc1ff}
