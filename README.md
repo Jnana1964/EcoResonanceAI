@@ -32,7 +32,24 @@ NASA POWER + USGS + Open Meteo → Preprocessing → CNN → LSTM → EcoResonan
 | **Stormy day demo** | [Open the demo](https://jnana1964.github.io/EcoResonanceAI/demo/) | A simulated day with higher risk, so the other states can be seen. All data and scores on this page are simulated and marked as such. |
 
 ---
+## 📸 Screenshots
 
+### Live forecast
+Real data for 25 December 2026, a calm day. Click any place in India to see its index and the reason behind it.
+
+![Live forecast map](docs/live.png)
+
+### Stormy day demo
+Simulated data, showing the Calm, Disturbed and Stressed states.
+
+![Simulated stormy day](docs/stormy.png)
+
+### Model results
+Scores on two years the model never saw, next to every baseline.
+
+![Model results](docs/results.png)
+
+---
 ## 🎯 What is EcoResonanceAI?
 
 EcoResonanceAI combines weather and earthquake data into one number between 0 and 1, the **EcoResonance Index (ERI)**, and forecasts it for every part of India.
